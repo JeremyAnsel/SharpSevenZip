@@ -11,6 +11,15 @@ public class LibraryManagerTests : TestBase
         Assert.Throws<SharpSevenZipLibraryException>((Action)(() => SharpSevenZipLibraryManager.SetLibraryPath("null")));
     }
 
+    [TestCase(System.Runtime.InteropServices.Architecture.X86, "x86")]
+    [TestCase(System.Runtime.InteropServices.Architecture.X64, "x64")]
+    [TestCase(System.Runtime.InteropServices.Architecture.Arm64, "arm64")]
+    public void GetArchitectureDirectorySelectsMatchingNativeLibrary(
+        System.Runtime.InteropServices.Architecture architecture, string expectedDirectory)
+    {
+        Assert.That(SharpSevenZipLibraryManager.GetArchitectureDirectory(architecture), Is.EqualTo(expectedDirectory));
+    }
+
     [Test]
     public void CurrentLibraryFeaturesTest()
     {

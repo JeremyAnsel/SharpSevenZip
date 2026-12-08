@@ -30,6 +30,20 @@
       <PackagePath>build\x64</PackagePath>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <None Include="$(MSBuildThisFileDirectory)arm64\7z.dll">
+      <Link>arm64\7z.dll</Link>
+      <Pack>true</Pack>
+      <PackagePath>build\arm64</PackagePath>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="$(MSBuildThisFileDirectory)arm64\7z.dll.source.txt">
+      <Pack>true</Pack>
+      <PackagePath>build\arm64\7z.dll.source.txt</PackagePath>
+    </None>
+    <None Include="$(MSBuildThisFileDirectory)7-Zip-LICENSE.txt">
+      <Pack>true</Pack>
+      <PackagePath>build\7-Zip-LICENSE.txt</PackagePath>
+    </None>
     <!-- NuGet only auto-imports a build file whose name matches the package id. -->
     <None Include="$(MSBuildThisFileDirectory)SharpSevenZip.targets">
       <PackagePath>build\$(PackageId).targets</PackagePath>

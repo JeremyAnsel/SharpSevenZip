@@ -42,7 +42,7 @@ internal static class SharpSevenZipLibraryManager
                 return null;
             }
 
-            return Path.Combine(location, Environment.Is64BitProcess ? "x64" : "x86", "7z.dll");
+            return Path.Combine(location, GetArchitectureDirectory(RuntimeInformation.ProcessArchitecture), "7z.dll");
         }
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
         {
@@ -56,6 +56,17 @@ internal static class SharpSevenZipLibraryManager
         {
             throw new PlatformNotSupportedException("Unsupported platform.");
         }
+    }
+
+    internal static string GetArchitectureDirectory(Architecture processArchitecture)
+    {
+        return processArchitecture switch
+        {
+            Architecture.Arm64 => "arm64",
+            Architecture.X64 => "x64",
+            Architecture.X86 => "x86",
+            _ => Environment.Is64BitProcess ? "x64" : "x86"
+        };
     }
 
     /// <summary>

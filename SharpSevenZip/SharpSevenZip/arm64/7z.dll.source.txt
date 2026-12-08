@@ -1,0 +1,10 @@
+﻿7-Zip ARM64 native library provenance
+
+Product version: 26.03
+Source release: https://github.com/ip7z/7zip/releases/tag/26.03
+Installer: https://github.com/ip7z/7zip/releases/download/26.03/7z2603-arm64.exe
+Installer SHA-256: E22CE71C11DCF503C448FE51E56F41830EB4E1344FA5C7731AE63BCE533A8E8E
+Extracted file: 7z.dll
+DLL SHA-256: A1F2E41EAF7AD40F5B1AA66A73E7FE327E64E0B7D65638A863C1E3A6FE64E667
+
+The corresponding 7-Zip License.txt from the release is included as 7-Zip-LICENSE.txt.
