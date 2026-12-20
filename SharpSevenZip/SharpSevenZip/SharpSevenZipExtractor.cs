@@ -5,6 +5,7 @@ using SharpSevenZip.Sdk.Compression.Lzma;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Globalization;
+using System.Runtime.InteropServices;
 
 namespace SharpSevenZip;
 
@@ -44,6 +45,7 @@ public sealed partial class SharpSevenZipExtractor
     private ReadOnlyCollection<ArchiveProperty>? _archiveProperties;
     private ReadOnlyCollection<string>? _volumeFileNames;
     private bool _leaveOpen;
+    private readonly ulong _decompressionMemoryBudget;
 
     /// <summary>
     /// This is used to lock possible Dispose() calls.
@@ -263,8 +265,22 @@ public sealed partial class SharpSevenZipExtractor
     /// <param name="archiveFullName">The archive full file name.</param>
     /// <param name="password">Password for an encrypted archive.</param>
     public SharpSevenZipExtractor(string archiveFullName, string password)
+        : this(archiveFullName, password, 0UL)
+    {
+    }
+
+    /// <summary>
+    /// Opens an archive with an optional memory budget for parallel 7z decompression.
+    /// </summary>
+    /// <param name="archiveFullName">The archive full file name.</param>
+    /// <param name="password">Password for an encrypted archive.</param>
+    /// <param name="decompressionMemoryBudget">The 7z decoder's budget in bytes, or zero for its default.
+    /// The decoder may still need a larger dictionary to extract some archives.</param>
+    [CLSCompliant(false)]
+    public SharpSevenZipExtractor(string archiveFullName, string password, ulong decompressionMemoryBudget)
         : base(password)
     {
+        _decompressionMemoryBudget = decompressionMemoryBudget;
         Init(archiveFullName);
     }
 
@@ -540,8 +556,24 @@ public sealed partial class SharpSevenZipExtractor
     /// <param name="archiveStream">The IInStream compliant class instance, that is, the input stream.</param>
     /// <param name="openCallback">The ArchiveOpenCallback instance.</param>
     /// <returns>The HRESULT returned by IInArchive.Open.</returns>
-    private int OpenArchiveInner(IInStream archiveStream, IArchiveOpenCallback openCallback)
+    private unsafe int OpenArchiveInner(IInStream archiveStream, IArchiveOpenCallback openCallback)
     {
+        if (_decompressionMemoryBudget != 0 && _format == InArchiveFormat.SevenZip &&
+            _archive is ISetProperties properties)
+        {
+            fixed (char* propertyName = "memuse")
+            {
+                var name = (IntPtr)propertyName;
+                var value = new PropVariant
+                {
+                    VarType = VarEnum.VT_UI8,
+                    UInt64Value = _decompressionMemoryBudget
+                };
+                // Older 7-Zip libraries may reject memuse and keep their default policy.
+                _ = properties.SetProperties((IntPtr)(&name), (IntPtr)(&value), 1);
+            }
+        }
+
         ulong checkPos = 1 << 23;
 
         return _archive!.Open(archiveStream, ref checkPos, openCallback);

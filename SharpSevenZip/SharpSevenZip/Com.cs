@@ -1204,5 +1204,6 @@ internal partial interface ISetProperties
     /// <param name="values">The values of the properties</param>
     /// <param name="numProperties">The properties count</param>
     /// <returns></returns>        
+    [PreserveSig]
     int SetProperties(IntPtr names, IntPtr values, uint numProperties);
 }
