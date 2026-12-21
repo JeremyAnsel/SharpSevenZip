@@ -4360,6 +4360,15 @@ references:
   fullName.vb: SharpSevenZip.SharpSevenZipExtractor.New(String, String, SharpSevenZip.InArchiveFormat)
   nameWithType: SharpSevenZipExtractor.SharpSevenZipExtractor(string, string, InArchiveFormat)
   nameWithType.vb: SharpSevenZipExtractor.New(String, String, InArchiveFormat)
+- uid: SharpSevenZip.SharpSevenZipExtractor.#ctor(System.String,System.String,System.UInt64)
+  name: SharpSevenZipExtractor(string, string, ulong)
+  href: api/SharpSevenZip.SharpSevenZipExtractor.html#SharpSevenZip_SharpSevenZipExtractor__ctor_System_String_System_String_System_UInt64_
+  commentId: M:SharpSevenZip.SharpSevenZipExtractor.#ctor(System.String,System.String,System.UInt64)
+  name.vb: New(String, String, ULong)
+  fullName: SharpSevenZip.SharpSevenZipExtractor.SharpSevenZipExtractor(string, string, ulong)
+  fullName.vb: SharpSevenZip.SharpSevenZipExtractor.New(String, String, ULong)
+  nameWithType: SharpSevenZipExtractor.SharpSevenZipExtractor(string, string, ulong)
+  nameWithType.vb: SharpSevenZipExtractor.New(String, String, ULong)
 - uid: SharpSevenZip.SharpSevenZipExtractor.#ctor*
   name: SharpSevenZipExtractor
   href: api/SharpSevenZip.SharpSevenZipExtractor.html#SharpSevenZip_SharpSevenZipExtractor__ctor_
@@ -4778,6 +4787,38 @@ references:
   isSpec: "True"
   fullName: SharpSevenZip.SharpSevenZipExtractor.Format
   nameWithType: SharpSevenZipExtractor.Format
+- uid: SharpSevenZip.SharpSevenZipExtractor.FromPreviewStream(System.IO.Stream,System.String)
+  name: FromPreviewStream(Stream, string)
+  href: api/SharpSevenZip.SharpSevenZipExtractor.html#SharpSevenZip_SharpSevenZipExtractor_FromPreviewStream_System_IO_Stream_System_String_
+  commentId: M:SharpSevenZip.SharpSevenZipExtractor.FromPreviewStream(System.IO.Stream,System.String)
+  name.vb: FromPreviewStream(Stream, String)
+  fullName: SharpSevenZip.SharpSevenZipExtractor.FromPreviewStream(System.IO.Stream, string)
+  fullName.vb: SharpSevenZip.SharpSevenZipExtractor.FromPreviewStream(System.IO.Stream, String)
+  nameWithType: SharpSevenZipExtractor.FromPreviewStream(Stream, string)
+  nameWithType.vb: SharpSevenZipExtractor.FromPreviewStream(Stream, String)
+- uid: SharpSevenZip.SharpSevenZipExtractor.FromPreviewStream*
+  name: FromPreviewStream
+  href: api/SharpSevenZip.SharpSevenZipExtractor.html#SharpSevenZip_SharpSevenZipExtractor_FromPreviewStream_
+  commentId: Overload:SharpSevenZip.SharpSevenZipExtractor.FromPreviewStream
+  isSpec: "True"
+  fullName: SharpSevenZip.SharpSevenZipExtractor.FromPreviewStream
+  nameWithType: SharpSevenZipExtractor.FromPreviewStream
+- uid: SharpSevenZip.SharpSevenZipExtractor.GetFileNames(System.Int32,System.UInt32@,System.Threading.CancellationToken)
+  name: GetFileNames(int, out uint, CancellationToken)
+  href: api/SharpSevenZip.SharpSevenZipExtractor.html#SharpSevenZip_SharpSevenZipExtractor_GetFileNames_System_Int32_System_UInt32__System_Threading_CancellationToken_
+  commentId: M:SharpSevenZip.SharpSevenZipExtractor.GetFileNames(System.Int32,System.UInt32@,System.Threading.CancellationToken)
+  name.vb: GetFileNames(Integer, UInteger, CancellationToken)
+  fullName: SharpSevenZip.SharpSevenZipExtractor.GetFileNames(int, out uint, System.Threading.CancellationToken)
+  fullName.vb: SharpSevenZip.SharpSevenZipExtractor.GetFileNames(Integer, UInteger, System.Threading.CancellationToken)
+  nameWithType: SharpSevenZipExtractor.GetFileNames(int, out uint, CancellationToken)
+  nameWithType.vb: SharpSevenZipExtractor.GetFileNames(Integer, UInteger, CancellationToken)
+- uid: SharpSevenZip.SharpSevenZipExtractor.GetFileNames*
+  name: GetFileNames
+  href: api/SharpSevenZip.SharpSevenZipExtractor.html#SharpSevenZip_SharpSevenZipExtractor_GetFileNames_
+  commentId: Overload:SharpSevenZip.SharpSevenZipExtractor.GetFileNames
+  isSpec: "True"
+  fullName: SharpSevenZip.SharpSevenZipExtractor.GetFileNames
+  nameWithType: SharpSevenZipExtractor.GetFileNames
 - uid: SharpSevenZip.SharpSevenZipExtractor.HasDataAfterEnd
   name: HasDataAfterEnd
   href: api/SharpSevenZip.SharpSevenZipExtractor.html#SharpSevenZip_SharpSevenZipExtractor_HasDataAfterEnd
@@ -4859,6 +4900,22 @@ references:
   isSpec: "True"
   fullName: SharpSevenZip.SharpSevenZipExtractor.PropagateMarkOfTheWeb
   nameWithType: SharpSevenZipExtractor.PropagateMarkOfTheWeb
+- uid: SharpSevenZip.SharpSevenZipExtractor.ReadFileNames(System.Func{System.String,System.Boolean},System.UInt32@,System.Threading.CancellationToken)
+  name: ReadFileNames(Func<string, bool>, out uint, CancellationToken)
+  href: api/SharpSevenZip.SharpSevenZipExtractor.html#SharpSevenZip_SharpSevenZipExtractor_ReadFileNames_System_Func_System_String_System_Boolean__System_UInt32__System_Threading_CancellationToken_
+  commentId: M:SharpSevenZip.SharpSevenZipExtractor.ReadFileNames(System.Func{System.String,System.Boolean},System.UInt32@,System.Threading.CancellationToken)
+  name.vb: ReadFileNames(Func(Of String, Boolean), UInteger, CancellationToken)
+  fullName: SharpSevenZip.SharpSevenZipExtractor.ReadFileNames(System.Func<string, bool>, out uint, System.Threading.CancellationToken)
+  fullName.vb: SharpSevenZip.SharpSevenZipExtractor.ReadFileNames(System.Func(Of String, Boolean), UInteger, System.Threading.CancellationToken)
+  nameWithType: SharpSevenZipExtractor.ReadFileNames(Func<string, bool>, out uint, CancellationToken)
+  nameWithType.vb: SharpSevenZipExtractor.ReadFileNames(Func(Of String, Boolean), UInteger, CancellationToken)
+- uid: SharpSevenZip.SharpSevenZipExtractor.ReadFileNames*
+  name: ReadFileNames
+  href: api/SharpSevenZip.SharpSevenZipExtractor.html#SharpSevenZip_SharpSevenZipExtractor_ReadFileNames_
+  commentId: Overload:SharpSevenZip.SharpSevenZipExtractor.ReadFileNames
+  isSpec: "True"
+  fullName: SharpSevenZip.SharpSevenZipExtractor.ReadFileNames
+  nameWithType: SharpSevenZipExtractor.ReadFileNames
 - uid: SharpSevenZip.SharpSevenZipExtractor.UnpackedSize
   name: UnpackedSize
   href: api/SharpSevenZip.SharpSevenZipExtractor.html#SharpSevenZip_SharpSevenZipExtractor_UnpackedSize
