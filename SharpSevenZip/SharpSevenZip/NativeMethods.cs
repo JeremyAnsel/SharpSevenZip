@@ -29,8 +29,8 @@ internal static partial class NativeMethods
         [In] ref Guid interfaceID,
         [MarshalAs(UnmanagedType.Interface)] out object outObject);
 
-    [DllImport("kernel32.dll", BestFitMapping = false, ThrowOnUnmappableChar = true)]
-    public static extern IntPtr LoadLibrary([MarshalAs(UnmanagedType.LPStr)] string fileName);
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    public static extern IntPtr LoadLibrary(string fileName);
 
     [DllImport("kernel32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
